@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Local runtime state
+.invoice-state.yml
+
+# Generated output
+invoices/
+
+# Build artifacts
+invoice
+invoice.exe
+*.test
+
+# Coverage artifacts
+coverage.out
+.coverprofile
+
+# config
+data.yml

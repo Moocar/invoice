@@ -1,0 +1,24 @@
+contractor:
+  name: Example Contractor
+  abn: 12 345 678 901
+  email: contractor@example.com
+  phone: +61 400 000 000
+  address: 1 Example St, Sydney NSW 2000
+
+recipient:
+  company_name: Example Client Pty Ltd
+  contact_name: Example Contact
+  abn: 10 987 654 321
+  address: 99 Client Rd, Sydney NSW 2000
+
+payment:
+  account_name: Example Contractor
+  bsb: 111-222
+  account_number: 12345678
+  reference_prefix: INV
+
+defaults:
+  hourly_rate_ex_gst: 100.00
+  issue_date_timezone: Australia/Sydney
+  output_dir: invoices
+  payment_terms_days: 14
