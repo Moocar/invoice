@@ -91,7 +91,7 @@ defaults:
 		"Test Contractor",
 		"ABN: 12 345 678 901",
 		"Client Pty Ltd",
-		"Contact: Client Contact",
+		"Client Contact",
 		"ABN: 10 987 654 321",
 		"Software engineering services - Jan 2026",
 		"40",

@@ -119,7 +119,7 @@ func RenderInvoicePDF(invoice Invoice) ([]byte, error) {
 		columnWidth,
 		[]string{
 			invoice.Recipient.CompanyName,
-			fmt.Sprintf("Contact: %s", invoice.Recipient.ContactName),
+			invoice.Recipient.ContactName,
 			fmt.Sprintf("ABN: %s", formatABN(invoice.Recipient.ABN)),
 			invoice.Recipient.Address,
 		},
@@ -187,17 +187,19 @@ func RenderInvoicePDF(invoice Invoice) ([]byte, error) {
 		return nil, err
 	}
 
-	y += dataRowH + 18
+	y += dataRowH + 30
+	totalsLabelRightX := colAmountX - 14
+	totalsAmountRightX := right - 8
 
-	if err := totalsLine(&pdf, 332, y, "Subtotal (ex GST)", invoice.SubtotalExGST, false); err != nil {
+	if err := totalsLine(&pdf, totalsLabelRightX, totalsAmountRightX, y, "Subtotal (ex GST)", invoice.SubtotalExGST, false); err != nil {
 		return nil, err
 	}
 	y += 18
-	if err := totalsLine(&pdf, 332, y, "GST (10%)", invoice.GST, false); err != nil {
+	if err := totalsLine(&pdf, totalsLabelRightX, totalsAmountRightX, y, "GST (10%)", invoice.GST, false); err != nil {
 		return nil, err
 	}
 	y += 24
-	if err := totalsLine(&pdf, 332, y, "Total (inc GST)", invoice.TotalIncGST, true); err != nil {
+	if err := totalsLine(&pdf, totalsLabelRightX, totalsAmountRightX, y, "Total (inc GST)", invoice.TotalIncGST, true); err != nil {
 		return nil, err
 	}
 
@@ -296,7 +298,13 @@ func tableCellPadded(
 	return pdf.CellWithOption(&gopdf.Rect{W: innerW, H: innerH}, text, opt)
 }
 
-func totalsLine(pdf *gopdf.GoPdf, x, y float64, label string, amount decimal.Decimal, emphasize bool) error {
+func totalsLine(
+	pdf *gopdf.GoPdf,
+	labelRightX, amountRightX, y float64,
+	label string,
+	amount decimal.Decimal,
+	emphasize bool,
+) error {
 	fontName := fontRegular
 	fontSize := 11
 	if emphasize {
@@ -306,10 +314,10 @@ func totalsLine(pdf *gopdf.GoPdf, x, y float64, label string, amount decimal.Dec
 	if err := pdf.SetFont(fontName, "", fontSize); err != nil {
 		return err
 	}
-	if err := textAt(pdf, x, y, label); err != nil {
+	if err := rightTextAt(pdf, labelRightX, y, label); err != nil {
 		return err
 	}
-	return rightTextAt(pdf, 555, y, formatCurrencyAUD(amount))
+	return rightTextAt(pdf, amountRightX, y, formatCurrencyAUD(amount))
 }
 
 func drawLabeledValueRow(pdf *gopdf.GoPdf, x, y, labelWidth float64, label, value string) error {
